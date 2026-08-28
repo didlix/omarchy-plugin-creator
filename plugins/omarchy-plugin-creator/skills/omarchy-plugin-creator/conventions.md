@@ -157,6 +157,25 @@ and `Timer { triggeredOnStart: true; repeat: true }`. Rules:
 - Resolve helper paths with
   `Qt.resolvedUrl("bin/x").toString().replace(/^file:\/\//, "")`.
 
+**On-disk last-good cache** (ecosystem pattern, from `oma.chess`): persist
+the last successful payload to `~/.cache/<plugin-name>/` and load it via
+`FileView` at startup, so the widget renders instantly after a shell
+restart, works offline, and a restart costs no API hit. This also makes
+notification suppression honest — the known-items set survives the restart
+instead of being rebuilt by a "skip the first fetch" heuristic. Rules that
+make it safe:
+
+- Validate before trusting: reject a cache written for a different
+  account/config; never let a failed fetch overwrite previously-good data.
+- Bound everything — HTTP bodies are untrusted input into a long-lived
+  shell, so cap response size at the transport (`curl ... | head -c N`),
+  re-check before parsing, and cap cache writes too.
+- The README's uninstall instructions must remove the cache directory.
+
+Related: if the plugin only *displays* (no notifications), skip the
+background timer entirely — fetch while the panel is open, with a backoff
+after failures.
+
 ## Testing
 
 The load-bearing split: **`Model.js` is Qt-free** so it runs under node.
