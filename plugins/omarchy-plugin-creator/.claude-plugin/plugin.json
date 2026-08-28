@@ -1,6 +1,6 @@
 {
   "name": "omarchy-plugin-creator",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A skill that walks the creation of a new Omarchy shell plugin: search omarchyplugins.com before building, check the latest upstream rules, scaffold to the didlix conventions, test, and publish to the marketplace.",
   "author": {
     "name": "didlix"

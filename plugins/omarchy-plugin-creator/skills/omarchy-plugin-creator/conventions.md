@@ -24,20 +24,25 @@ Repo name `omarchy-plugin.<short-name>`; install directory is the manifest
 
 ## manifest.json
 
-Field order: `schemaVersion` (the JSON number `1`), `id`, `name`, `version`,
-`author` (`didlix`), `license` (`MIT`), `description`, `kinds`,
-`entryPoints`, then the kind block (`barWidget: { displayName, description,
-category, allowMultiple, defaultSection? }`). Add
-`"omarchy": { "clonedFrom": "omarchy.<widget>" }` when forking a stock widget.
+The required fields, plugin kinds, kind → entry-point mapping, and ID rules
+are **upstream spec, not house convention** — read them fresh from
+https://omarchyplugins.com/develop.html and let `omarchy plugin validate .`
+be the judge. Don't work from a remembered or transcribed copy of the schema
+(including anything in this file). What *is* house convention:
 
-Kind → entry-point pairs the validator enforces: `bar:bar`,
-`bar-widget:barWidget`, `menu:menu`, `overlay:overlay`, `panel:panel`,
-`service:service`. IDs match `^[A-Za-z0-9][A-Za-z0-9._-]*$`, never start
-`omarchy.`; entry points are relative paths that exist; **no symlinks
-anywhere in the plugin folder**. `omarchy plugin validate .` checks all of
-this — run it, don't re-derive it.
+- Start from `omarchy-plugin.chess`'s manifest and keep its field order.
+- `author` is `didlix`, `license` is `MIT`, and the description explains the
+  behaviour ("the knight goes green when it is your move"), not a feature
+  list.
+- Add `"omarchy": { "clonedFrom": "omarchy.<widget>" }` when forking a stock
+  widget.
 
 ## Interface (QML)
+
+Everything in this section describes the shell's APIs *as the reference
+plugins used them* (August 2026). Quattro moves — before relying on any
+component name, property, or handshake detail below, verify it against the
+installed tree at `$OMARCHY_PATH/shell` and its stock `plugins/`.
 
 Standard imports: `QtQuick`, `Quickshell`, `Quickshell.Io`, `qs.Commons`,
 `qs.Ui`, `import "Model.js" as Model`.

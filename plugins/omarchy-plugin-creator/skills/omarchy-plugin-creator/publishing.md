@@ -19,13 +19,15 @@ name or other account.
 1. `./tests/run` passes; `omarchy plugin validate .` passes; CI is green.
 2. `manifest.json` `version` and a `vX.Y.Z` git tag move together — the
    marketplace and version badges read tags.
-3. `preview.png` at the repo root (the panel; also accepts jpg/jpeg/webp/avif
-   — check SUBMISSION.md for current limits) and `screenshots/bar.png` for
-   the README. The marketplace generates its own optimised card images from
-   the preview — no manual resizing.
-4. README has install *and removal* instructions, and a Dependencies and
-   privileges section; LICENSE at root; external dependencies documented.
-   These are listing requirements, not just style.
+3. A repo-root preview image for the marketplace (the panel) and
+   `screenshots/bar.png` for the README. The accepted preview filenames,
+   formats, and size limits are upstream spec — check SUBMISSION.md for the
+   current ones rather than assuming.
+4. The repo meets the marketplace's **current** listing requirements — re-read
+   publish.html and SUBMISSION.md and check the repo against them at
+   submission time. House style already covers the usual ones (install *and
+   removal* instructions, a Dependencies and privileges section, LICENSE at
+   root), but the upstream list is the one that counts.
 5. `gh auth switch --user didlix` → create the public repo
    (`gh repo create didlix/omarchy-plugin.<name> --public`), push, tag.
 6. Re-point the installed clone if it was tracking the local dev repo, or
@@ -47,13 +49,14 @@ at submission time — they change:
   (the Verified badge) in the same repo, if the automated validation or
   verification status needs understanding.
 
-Submission needs the repo link, one category, and tags. Automated validation
-checks the current commit, then a maintainer approves. The marketplace
-validates listings, not security — plugins run unsandboxed, and the author
-remains responsible for code, assets, docs, and licence. Track the submission
-issue and reply as didlix.
+Submit in whatever format SUBMISSION.md specifies *today* — the required
+metadata, title/body format, and validation steps are its contract to define,
+not this file's to remember. One durable principle worth knowing going in:
+the marketplace validates listings, not security — plugins run unsandboxed
+and the author stays responsible for the code. Track the submission issue and
+reply as didlix.
 
-Once listed, the plugin page is
+Once listed, the plugin page is currently
 `https://omarchyplugins.com/plugin.html?id=<plugin-id>`; a listing badge in
 the README is the ecosystem norm:
 

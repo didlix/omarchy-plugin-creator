@@ -38,8 +38,10 @@ for p in json.load(sys.stdin)["plugins"]:
 ' "SEARCH-TERM"
 ```
 
-Try a few terms (the thing, its protocol, its brand name). Also browse
-https://omarchyplugins.com (Ctrl-K search by tags, text, authors). If a match
+Try a few terms (the thing, its protocol, its brand name). `catalog.json` is
+the site's generated build output, so if its shape has drifted from this
+snippet, fall back to browsing https://omarchyplugins.com itself (Ctrl-K
+search by tags, text, authors). If a match
 exists, tell the user what it is and what it covers **before** writing anything —
 they may prefer to install, fork, or build anyway, but that's their call.
 
